@@ -49,7 +49,7 @@ export default function HeroSection({ spectrum, hyperdrive, onTriggerBurst }) {
     >
       <motion.div
         style={{ y: heroY, opacity: heroOpacity }}
-        className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12"
+        className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-12"
       >
         {/* Left editorial column */}
         <div className="lg:col-span-7">
@@ -81,7 +81,13 @@ export default function HeroSection({ spectrum, hyperdrive, onTriggerBurst }) {
                   }}
                   className={`inline-block ${wi === 2 ? 'text-neon-gradient text-neon-glow' : 'text-white'}`}
                 >
-                  {word}
+                  {wi === 2 ? (
+                    <>
+                      MOTION<span className="-ml-[0.07em]">.</span>
+                    </>
+                  ) : (
+                    word
+                  )}
                 </motion.span>
               </span>
             ))}
@@ -124,15 +130,15 @@ export default function HeroSection({ spectrum, hyperdrive, onTriggerBurst }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.55 }}
-            className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6 font-mono-tech text-xs text-slate-400"
+            className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6 font-mono-tech text-[13px] text-slate-200"
           >
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--neon-a)' }} />
-              <span>SPECTRUM: <strong className="text-slate-100">{spectrum.name.toUpperCase()}</strong></span>
+              <span>SPECTRUM: <strong className="text-white">{spectrum.name.toUpperCase()}</strong></span>
             </div>
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--neon-b)' }} />
-              <span>PHYSICS: <strong className="text-slate-100">{hyperdrive ? 'HYPERDRIVE 2.4X' : 'SPRING 60FPS'}</strong></span>
+              <span>PHYSICS: <strong className="text-white">{hyperdrive ? 'HYPERDRIVE 2.4X' : 'SPRING 60FPS'}</strong></span>
             </div>
           </motion.div>
         </div>
@@ -165,8 +171,8 @@ export default function HeroSection({ spectrum, hyperdrive, onTriggerBurst }) {
             />
 
             {/* Top card chrome */}
-            <div className="relative z-10 flex items-center justify-between font-mono-tech text-[11px] tracking-widest text-slate-400">
-              <span className="flex items-center gap-1.5 text-slate-200">
+            <div className="relative z-10 flex items-center justify-between font-mono-tech text-xs tracking-widest text-slate-200">
+              <span className="flex items-center gap-1.5 text-slate-100">
                 <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--neon-a)' }} />
                 RESONANCE CORE
               </span>
@@ -237,7 +243,7 @@ export default function HeroSection({ spectrum, hyperdrive, onTriggerBurst }) {
             </div>
 
             {/* Bottom card telemetry */}
-            <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4 font-mono-tech text-[11px] text-slate-400">
+            <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4 font-mono-tech text-xs text-slate-200">
               <span>CLICK TO DETONATE</span>
               <span style={{ color: 'var(--neon-a)' }}>TWIN HARMONIC</span>
             </div>
