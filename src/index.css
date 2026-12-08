@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --neon-a: #00f5ff;
+  --neon-b: #ff2e97;
+  --neon-c: #8b5cf6;
+  --neon-a-rgb: 0, 245, 255;
+  --neon-b-rgb: 255, 46, 151;
+  --neon-c-rgb: 139, 92, 246;
+  --bg-obsidian: #04050a;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: #f8fafc;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Twin-spectrum text gradient */
+.text-neon-gradient {
+  background: linear-gradient(120deg, var(--neon-a) 0%, #ffffff 48%, var(--neon-b) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-neon-glow {
+  text-shadow:
+    0 0 28px rgba(var(--neon-a-rgb), 0.35),
+    0 0 60px rgba(var(--neon-b-rgb), 0.2);
+}
+
+/* Subtle cyber grid backdrop */
+.neon-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%);
+}
+
+/* Luminous glass surface */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(13, 17, 29, 0.78), rgba(7, 9, 17, 0.62));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Custom range slider */
+input[type='range'].neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+input[type='range'].neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--neon-a);
+  box-shadow: 0 0 14px var(--neon-a);
+  cursor: pointer;
+  border: 2px solid #04050a;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].neon-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04050a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(var(--neon-a-rgb), 0.55), rgba(var(--neon-b-rgb), 0.55));
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

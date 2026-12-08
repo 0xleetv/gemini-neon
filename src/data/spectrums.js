@@ -1,0 +1,48 @@
+export const SPECTRUMS = {
+  gemini: {
+    id: 'gemini',
+    name: 'Gemini Twin',
+    tag: 'CYAN · MAGENTA',
+    a: '#00f5ff',
+    b: '#ff2e97',
+    c: '#8b5cf6',
+    aRgb: [0, 245, 255],
+    bRgb: [255, 46, 151],
+    cRgb: [139, 92, 246],
+  },
+  ultraviolet: {
+    id: 'ultraviolet',
+    name: 'Ultraviolet',
+    tag: 'VIOLET · ICE',
+    a: '#a855f7',
+    b: '#38bdf8',
+    c: '#f472b6',
+    aRgb: [168, 85, 247],
+    bRgb: [56, 189, 248],
+    cRgb: [244, 114, 182],
+  },
+  hyper: {
+    id: 'hyper',
+    name: 'Cyber Volt',
+    tag: 'LIME · CYAN',
+    a: '#a3ff12',
+    b: '#00f5ff',
+    c: '#10b981',
+    aRgb: [163, 255, 18],
+    bRgb: [0, 245, 255],
+    cRgb: [16, 185, 129],
+  },
+  solar: {
+    id: 'solar',
+    name: 'Solar Plasma',
+    tag: 'GOLD · CORAL',
+    a: '#fbbf24',
+    b: '#ff3b6b',
+    c: '#e879f9',
+    aRgb: [251, 191, 36],
+    bRgb: [255, 59, 107],
+    cRgb: [232, 121, 249],
+  },
+}
+
+export const SPECTRUM_LIST = Object.values(SPECTRUMS)
